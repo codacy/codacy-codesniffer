@@ -89,7 +89,7 @@ object CodeSniffer extends Tool {
 
     List("phpcs",
          "-d",
-         "memory_limit=2048M",
+         "memory_limit=1024M",
          "--report=xml",
          "--encoding=utf-8",
          s"--report-file=$outputFile"
