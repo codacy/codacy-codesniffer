@@ -95,7 +95,7 @@ trait DocsParser {
           .exec(List("git", "clone", repositoryURL, dir.toString))
       )
       _ <- CommandRunner.exec(List("git", "checkout", checkoutCommit), Some(dir.toFile))
-      _ <- CommandRunner.exec(List("phpdoc", "-t", "docs", "-d", ".", "--template", "xml"), Some(dir.toFile))
+      _ <- CommandRunner.exec(List("phpdoc", "run", "-t", "docs", "-d", ".", "--template", "xml"), Some(dir.toFile))
 
       res = f(dir)
       _ <- CommandRunner.exec(List("rm", "-rf", dir.toString))
