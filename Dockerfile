@@ -2,6 +2,11 @@ FROM sbtscala/scala-sbt:eclipse-temurin-alpine-25.0.3_9_1.12.13_3.8.4 AS doc-gen
 
 WORKDIR /app
 
+# phpDocumentor is a PHP script: the base image has no PHP, and phpDocumentor needs these extensions
+RUN apk add --no-cache php85 php85-phar php85-tokenizer php85-ctype php85-dom php85-xml php85-xmlwriter \
+        php85-simplexml php85-mbstring php85-iconv php85-fileinfo php85-xmlreader && \
+    ln -s /usr/bin/php85 /usr/local/bin/php
+
 RUN wget https://github.com/phpDocumentor/phpDocumentor/releases/download/v3.10.0/phpDocumentor.phar && \
     mv phpDocumentor.phar /usr/local/bin/phpdoc && \
     chmod +x /usr/local/bin/phpdoc
