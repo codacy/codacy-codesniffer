@@ -95,9 +95,7 @@ trait DocsParser {
           .exec(List("git", "clone", repositoryURL, dir.toString))
       )
       _ <- CommandRunner.exec(List("git", "checkout", checkoutCommit), Some(dir.toFile))
-      _ <- CommandRunner.exec(List("phpdoc", "-t", "docs", "-d", ".", "--template", "checkstyle,xml,clean"),
-                              Some(dir.toFile)
-      )
+      _ <- CommandRunner.exec(List("phpdoc", "-t", "docs", "-d", ".", "--template", "xml"), Some(dir.toFile))
 
       res = f(dir)
       _ <- CommandRunner.exec(List("rm", "-rf", dir.toString))
@@ -180,8 +178,14 @@ trait DocsParser {
     description.stripPrefix(s"$classFullNamespace.")
   }
 
-  private[this] def loadStructure(rootDir: File): Elem =
-    XML.loadString((rootDir / "docs" / "structure.xml").contentAsString)
+  // CommandRunner ignores phpdoc's exit code, so a missing file is reported here, where it is needed
+  private[this] def loadStructure(rootDir: File): Elem = {
+    val file = rootDir / "docs" / "structure.xml"
+    if (!file.exists) {
+      throw new IllegalStateException(s"phpdoc did not write $file; check the phpdoc version and template")
+    }
+    XML.loadString(file.contentAsString)
+  }
 
   protected def parseExtendedDescription(namespace: String,
                                          patternIdParts: PatternIdParts,

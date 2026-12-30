@@ -31,7 +31,7 @@ You can follow the instructions there to make sure your tool is working as expec
 Requires `phpdoc`
 
 ```bash
-wget https://github.com/phpDocumentor/phpDocumentor/releases/download/v3.4.3/phpDocumentor.phar
+wget https://github.com/phpDocumentor/phpDocumentor/releases/download/v3.10.0/phpDocumentor.phar
 sudo mv phpDocumentor.phar /usr/local/bin/phpdoc
 sudo chmod +x /usr/local/bin/phpdoc
 ```
