@@ -1,0 +1,1 @@
+Checks the `//end` comments that some teams put after the closing brace of a class, enum, function, interface or trait. When such a comment is present it must be placed on the closing brace line and must name the declaration correctly. Missing, misplaced or incorrect comments are reported.

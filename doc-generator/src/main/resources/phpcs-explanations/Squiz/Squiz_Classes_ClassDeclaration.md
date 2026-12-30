@@ -1,0 +1,1 @@
+Checks the layout of a class declaration: a file should declare only one class, there must be a space before the `extends` and `implements` keywords, the opening brace must be on the same line as the declaration, and the closing brace must be on its own line.

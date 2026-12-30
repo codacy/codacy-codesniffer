@@ -1,0 +1,1 @@
+Checks the doc comment of every class member variable. Each property needs a `/** */` doc comment in the right style. Missing comments, wrong comment style, duplicate `@var` tags and empty `@see` tags are reported.

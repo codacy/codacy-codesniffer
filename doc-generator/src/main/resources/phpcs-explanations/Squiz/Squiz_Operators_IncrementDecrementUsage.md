@@ -1,0 +1,1 @@
+Checks the `++` and `--` operators. They cannot be used inside an arithmetic expression, and they must be bracketed when used in string concatenation. The sniff also prefers `++` and `--` where they can be used.

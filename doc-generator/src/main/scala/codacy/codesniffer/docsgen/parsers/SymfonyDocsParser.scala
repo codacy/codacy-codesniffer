@@ -26,7 +26,7 @@ class SymfonyDocsParser extends DocsParser {
                                    patternFile: File
   ): (Pattern.Description, Option[String]) = {
     (description(patternIdParts, rootDir),
-     this.parseExtendedDescription("Symfony\\Sniffs", "Symfony", patternIdParts, rootDir)
+     this.parseExtendedDescription("Symfony\\Sniffs", patternIdParts, rootDir)
     )
   }
 
@@ -35,7 +35,7 @@ class SymfonyDocsParser extends DocsParser {
     val patternName = caseRegexPattern.replaceAllIn(patternIdParts.patternName, " $1").trim
     val sniffName = caseRegexPattern.replaceAllIn(patternIdParts.sniffType, " $1").trim
     val title = Pattern.Title(s"$sniffName: $patternName")
-    val extended = this.parseDescription("Symfony\\Sniffs", "Symfony", patternIdParts, rootDir)
+    val extended = this.parseDescription("Symfony\\Sniffs", patternIdParts, rootDir)
     Pattern.Description(patternIdParts.patternId, title, extended, None, Set.empty)
   }
 

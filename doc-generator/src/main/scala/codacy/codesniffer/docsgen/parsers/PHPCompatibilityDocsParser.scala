@@ -30,7 +30,7 @@ class PHPCompatibilityDocsParser extends DocsParser {
                                    patternFile: File
   ): (Pattern.Description, Option[String]) =
     (description(patternIdParts, rootDir),
-     this.parseExtendedDescription("PHPCompatibility\\Sniffs", "PHPCompatibility", patternIdParts, rootDir)
+     this.parseExtendedDescription("PHPCompatibility\\Sniffs", patternIdParts, rootDir)
     )
 
   private[this] def description(patternIdParts: PatternIdParts, rootDir: File): Pattern.Description = {
@@ -42,7 +42,7 @@ class PHPCompatibilityDocsParser extends DocsParser {
     // println(s"patternName: $patternName, sniffName: $sniffName")
 
     val title = Pattern.Title(s"PHP Compatibility related issue ($sniffName): $patternName")
-    val extended = this.parseDescription("PHPCompatibility\\Sniffs", "PHPCompatibility", patternIdParts, rootDir)
+    val extended = this.parseDescription("PHPCompatibility\\Sniffs", patternIdParts, rootDir)
 
     // println(s"title: $title, extended: $extended")
 

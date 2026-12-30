@@ -65,6 +65,15 @@ class Generator() {
     writeAsJsonToFile(toolSpecification, patternsFile)
     writeAsJsonToFile(sortedDocs.map(_.description), descriptionFile)
 
+    // Title-only patterns get no explanation: add one under resources/phpcs-explanations (see the README)
+    val withoutExplanation = sortedDocs.filter(d => d.docs.isEmpty && d.description.description.isEmpty)
+    if (withoutExplanation.nonEmpty) {
+      println(
+        s"WARNING: ${withoutExplanation.size} patterns have no explanation: " +
+          withoutExplanation.map(_.pattern.patternId.value).mkString(", ")
+      )
+    }
+
     for {
       patternDoc <- sortedDocs
       content = fullDescription(patternDoc)

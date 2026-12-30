@@ -160,7 +160,9 @@ trait DocsParser {
 
     for {
       sniffInfo <- (structureXML \ "file" \ "class")
-        .find(file => (file \@ "namespace") == patternNamespace && (file \ "name").text == patternClassName)
+        .find(file =>
+          (file \@ "namespace").stripPrefix("\\") == patternNamespace && (file \ "name").text == patternClassName
+        )
       docBlock = sniffInfo \ "docblock"
     } yield docBlock
   }
@@ -179,11 +181,10 @@ trait DocsParser {
   }
 
   protected def parseExtendedDescription(namespace: String,
-                                         rulesFolder: String,
                                          patternIdParts: PatternIdParts,
                                          rootDir: File
   ): Option[String] = {
-    val docsFile = rootDir / rulesFolder / "ruleset.xml"
+    val docsFile = rootDir / "docs" / "structure.xml"
 
     val structureXML = XML.loadString(docsFile.contentAsString)
 
@@ -197,11 +198,10 @@ trait DocsParser {
   }
 
   protected def parseDescription(namespace: String,
-                                 rulesFolder: String,
                                  patternIdParts: PatternIdParts,
                                  rootDir: File
   ): Option[DescriptionText] = {
-    val docsFile = rootDir / rulesFolder / "ruleset.xml"
+    val docsFile = rootDir / "docs" / "structure.xml"
 
     val structureXML = XML.loadString(docsFile.contentAsString)
 
@@ -211,5 +211,14 @@ trait DocsParser {
       description = descriptionBeautify(docBlock, classFullNamespace)
       if description.nonEmpty
     } yield DescriptionText(description)
+  }
+
+  // Hand-written explanations for sniffs that upstream never documented
+  protected def manualExplanation(patternIdParts: PatternIdParts): Option[String] = {
+    val path = s"/phpcs-explanations/${patternIdParts.prefix}/${patternIdParts.patternId.value}.md"
+    Option(getClass.getResourceAsStream(path)).map { stream =>
+      try scala.io.Source.fromInputStream(stream, "UTF-8").mkString.trim
+      finally stream.close()
+    }
   }
 }

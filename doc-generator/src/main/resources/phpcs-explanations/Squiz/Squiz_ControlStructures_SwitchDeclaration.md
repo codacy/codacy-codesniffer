@@ -1,0 +1,1 @@
+Checks the formatting of `switch` statements. The `case` and `default` keywords must be in lower case, there must be no space after `case`, and the body of each `case` must be indented. A `case` that falls through to the next must be explained by a comment.

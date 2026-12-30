@@ -32,7 +32,7 @@ class PHPCSDocsParser extends DocsParser {
     if (docsFile.exists) {
       parseDocsFile(patternIdParts.patternId, docsFile)
     } else {
-      (fallBackDescription(patternIdParts), None)
+      (fallBackDescription(patternIdParts), manualExplanation(patternIdParts))
     }
   }
 

@@ -60,7 +60,7 @@ class SlevomatCSDocsParser extends DocsParser {
                                    patternIdParts: PatternIdParts,
                                    patternFile: File
   ): (Pattern.Description, Option[String]) = {
-    val docs = Docs.get(rootDir, patternIdParts.patternId.value)
+    val docs = Docs.get(rootDir, patternIdParts.patternId.value).orElse(manualExplanation(patternIdParts))
     (description(patternIdParts), docs)
   }
 

@@ -1,0 +1,1 @@
+Checks the `readonly` modifier on classes. It reports a class that could be declared `readonly`, and a property declared `readonly` inside a class that is already `readonly`, because the modifier is then redundant.
