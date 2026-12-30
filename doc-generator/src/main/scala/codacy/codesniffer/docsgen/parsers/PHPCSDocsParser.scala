@@ -30,7 +30,10 @@ class PHPCSDocsParser extends DocsParser {
       rootDir / "src/Standards" / patternIdParts.prefix / "Docs" / patternIdParts.sniffType / s"${patternIdParts.patternName}Standard.xml"
 
     if (docsFile.exists) {
-      parseDocsFile(patternIdParts.patternId, docsFile)
+      val (description, docs) = parseDocsFile(patternIdParts.patternId, docsFile)
+      // An upstream file with no explanation text still gets the hand-written one
+      val explanation = if (description.description.isEmpty) manualExplanation(patternIdParts) else None
+      (description, explanation.orElse(docs))
     } else {
       (fallBackDescription(patternIdParts), manualExplanation(patternIdParts))
     }
