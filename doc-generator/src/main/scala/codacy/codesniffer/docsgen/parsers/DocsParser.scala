@@ -95,9 +95,7 @@ trait DocsParser {
           .exec(List("git", "clone", repositoryURL, dir.toString))
       )
       _ <- CommandRunner.exec(List("git", "checkout", checkoutCommit), Some(dir.toFile))
-      _ <- CommandRunner.exec(List("phpdoc", "-t", "docs", "-d", ".", "--template", "checkstyle,xml,clean"),
-                              Some(dir.toFile)
-      )
+      _ <- CommandRunner.exec(List("phpdoc", "run", "-t", "docs", "-d", ".", "--template", "xml"), Some(dir.toFile))
 
       res = f(dir)
       _ <- CommandRunner.exec(List("rm", "-rf", dir.toString))
@@ -160,7 +158,9 @@ trait DocsParser {
 
     for {
       sniffInfo <- (structureXML \ "file" \ "class")
-        .find(file => (file \@ "namespace") == patternNamespace && (file \ "name").text == patternClassName)
+        .find(file =>
+          (file \@ "namespace").stripPrefix("\\") == patternNamespace && (file \ "name").text == patternClassName
+        )
       docBlock = sniffInfo \ "docblock"
     } yield docBlock
   }
@@ -178,14 +178,20 @@ trait DocsParser {
     description.stripPrefix(s"$classFullNamespace.")
   }
 
+  // CommandRunner ignores phpdoc's exit code, so a missing file is reported here, where it is needed
+  private[this] def loadStructure(rootDir: File): Elem = {
+    val file = rootDir / "docs" / "structure.xml"
+    if (!file.exists) {
+      throw new IllegalStateException(s"phpdoc did not write $file; check the phpdoc version and template")
+    }
+    XML.loadString(file.contentAsString)
+  }
+
   protected def parseExtendedDescription(namespace: String,
-                                         rulesFolder: String,
                                          patternIdParts: PatternIdParts,
                                          rootDir: File
   ): Option[String] = {
-    val docsFile = rootDir / rulesFolder / "ruleset.xml"
-
-    val structureXML = XML.loadString(docsFile.contentAsString)
+    val structureXML = loadStructure(rootDir)
 
     for {
       docBlock <- this.sniffDocumentationInfo(structureXML, namespace, patternIdParts)
@@ -197,13 +203,10 @@ trait DocsParser {
   }
 
   protected def parseDescription(namespace: String,
-                                 rulesFolder: String,
                                  patternIdParts: PatternIdParts,
                                  rootDir: File
   ): Option[DescriptionText] = {
-    val docsFile = rootDir / rulesFolder / "ruleset.xml"
-
-    val structureXML = XML.loadString(docsFile.contentAsString)
+    val structureXML = loadStructure(rootDir)
 
     for {
       docBlock <- this.sniffDocumentationInfo(structureXML, namespace, patternIdParts)
@@ -211,5 +214,20 @@ trait DocsParser {
       description = descriptionBeautify(docBlock, classFullNamespace)
       if description.nonEmpty
     } yield DescriptionText(description)
+  }
+
+  // A hand-written explanation is used only when upstream gives neither docs nor a short description
+  protected def withManualExplanation(docs: Option[String],
+                                      description: Pattern.Description,
+                                      patternIdParts: PatternIdParts
+  ): Option[String] = docs.orElse(if (description.description.isEmpty) manualExplanation(patternIdParts) else None)
+
+  // Hand-written explanations for sniffs that upstream never documented
+  protected def manualExplanation(patternIdParts: PatternIdParts): Option[String] = {
+    val path = s"/phpcs-explanations/${patternIdParts.prefix}/${patternIdParts.patternId.value}.md"
+    Option(getClass.getResourceAsStream(path)).map { stream =>
+      try scala.io.Source.fromInputStream(stream, "UTF-8").mkString.trim
+      finally stream.close()
+    }
   }
 }

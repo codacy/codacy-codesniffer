@@ -1,0 +1,1 @@
+Checks the ternary operator `? :` and the short form `?:`. The expression must fit on one line, must use brackets where the standard requires them, and must follow the spacing rules around `?` and `:`.

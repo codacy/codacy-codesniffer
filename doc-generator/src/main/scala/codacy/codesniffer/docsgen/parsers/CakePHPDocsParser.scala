@@ -25,8 +25,12 @@ class CakePHPDocsParser extends DocsParser {
                                    patternIdParts: PatternIdParts,
                                    patternFile: File
   ): (Pattern.Description, Option[String]) = {
-    (description(patternIdParts, rootDir),
-     this.parseExtendedDescription("CakePHP\\Sniffs", "CakePHP", patternIdParts, rootDir)
+    val patternDescription = description(patternIdParts, rootDir)
+    (patternDescription,
+     withManualExplanation(this.parseExtendedDescription("CakePHP\\Sniffs", patternIdParts, rootDir),
+                           patternDescription,
+                           patternIdParts
+     )
     )
   }
 
@@ -35,7 +39,7 @@ class CakePHPDocsParser extends DocsParser {
     val patternName = caseRegexPattern.replaceAllIn(patternIdParts.patternName, " $1").trim
     val sniffName = caseRegexPattern.replaceAllIn(patternIdParts.sniffType, " $1").trim
     val title = Pattern.Title(s"$sniffName: $patternName")
-    val extended = this.parseDescription("CakePHP\\Sniffs", "CakePHP", patternIdParts, rootDir)
+    val extended = this.parseDescription("CakePHP\\Sniffs", patternIdParts, rootDir)
     Pattern.Description(patternIdParts.patternId, title, extended, None, Set.empty)
   }
 

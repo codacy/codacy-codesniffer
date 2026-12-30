@@ -1,0 +1,1 @@
+Checks spacing inside a function parameter list. It reports spacing errors after the opening bracket, after a `&` by-reference marker and after a `...` variadic marker, and a space before `=` in a default value.

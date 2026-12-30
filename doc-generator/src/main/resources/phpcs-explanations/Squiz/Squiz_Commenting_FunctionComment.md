@@ -1,0 +1,1 @@
+Checks the doc comment of every function and method. It reports a duplicate `@return` tag, a missing return type, a return type that does not match the code, and a `void` function that returns a value. This sniff extends the PEAR function comment sniff, so its parameter checks apply as well.

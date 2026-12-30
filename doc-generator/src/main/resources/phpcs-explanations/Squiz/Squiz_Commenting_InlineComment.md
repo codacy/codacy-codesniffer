@@ -1,0 +1,1 @@
+Checks inline comments written with `//` or `#`. A comment must not look like a doc comment, must use one consistent style, and must have a space after the comment marker. A comment placed after code needs a single space before it, and tabs before the comment are reported.

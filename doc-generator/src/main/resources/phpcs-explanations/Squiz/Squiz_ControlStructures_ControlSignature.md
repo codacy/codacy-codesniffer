@@ -1,0 +1,1 @@
+Checks the formatting of control structures such as `if`, `for`, `foreach`, `while` and `switch`. It requires a space after the keyword and after the closing parenthesis, forbids a space before a semicolon, and requires a newline after the opening brace.

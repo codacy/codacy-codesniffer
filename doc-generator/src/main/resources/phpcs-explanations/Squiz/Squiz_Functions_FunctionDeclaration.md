@@ -1,0 +1,1 @@
+Checks that a function declaration has the expected layout. A normal function is written as `function name(...)`, and an abstract method is written as `abstract function name(...);` and ends with a semicolon. Declarations that do not match these patterns are reported.

@@ -1,0 +1,1 @@
+Requires curly brackets around the body of `if`, `elseif`, `else`, `for` and `foreach` statements. A body written without brackets is reported. The check allows the colon syntax and the `else if` form.

@@ -1,0 +1,1 @@
+Checks the spacing inside the brackets of control structures. It reports spaces after the opening bracket and before the closing bracket, and checks that the opening brace is followed by a newline and the closing brace is preceded by one.

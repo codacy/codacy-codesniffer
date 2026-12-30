@@ -1,0 +1,1 @@
+Checks the doc comment of every class. The comment must use the `/** */` style, must have a description, and must not use tags that are not allowed on a class. Missing comments, wrong comment style, spacing after the comment and disallowed tags are reported.

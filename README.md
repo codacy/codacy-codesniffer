@@ -31,7 +31,7 @@ You can follow the instructions there to make sure your tool is working as expec
 Requires `phpdoc`
 
 ```bash
-wget https://github.com/phpDocumentor/phpDocumentor/releases/download/v3.4.3/phpDocumentor.phar
+wget https://github.com/phpDocumentor/phpDocumentor/releases/download/v3.10.0/phpDocumentor.phar
 sudo mv phpDocumentor.phar /usr/local/bin/phpdoc
 sudo chmod +x /usr/local/bin/phpdoc
 ```
@@ -43,6 +43,17 @@ sbt "doc-generator/runMain codacy.codesniffer.docsgen.GeneratorMain"
 ```
 
 This will create updated `patterns.json`, `description.json` and the individual documentation Markdown files.
+
+### Explanations for patterns upstream does not document
+
+Some sniffs have no explanation upstream, so their generated Markdown contains only the title. The generator prints a `WARNING: N patterns have no explanation` line listing them. To fill the gap:
+
+1. Create `doc-generator/src/main/resources/phpcs-explanations/<Standard>/<PatternId>.md`. `<Standard>` is the folder in the pattern id (for example `Squiz`, `CakePHP`, `SlevomatCodingStandard`), and `<PatternId>` is the full id (for example `Squiz_Commenting_FunctionComment`).
+2. Write one or two plain sentences saying what the sniff checks and what it reports. Base them on the sniff's code, its error messages and its class summary.
+3. Check the text against the code before committing. It must not claim more than the sniff does.
+4. Regenerate and confirm the warning no longer lists those patterns.
+
+Upstream text always wins. A hand-written file is used only when upstream gives no explanation for that pattern.
 
 ## CodeSniffer configuration file
 

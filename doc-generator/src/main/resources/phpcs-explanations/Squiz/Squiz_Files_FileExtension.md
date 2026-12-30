@@ -1,0 +1,1 @@
+Checks that the file extension matches its content. A class or interface declared in a `.php` file is reported, with `.inc` suggested instead. A `.inc` file that contains no class or interface is reported, with `.php` suggested instead.

@@ -28,10 +28,15 @@ class PHPCompatibilityDocsParser extends DocsParser {
   override def descriptionWithDocs(rootDir: File,
                                    patternIdParts: PatternIdParts,
                                    patternFile: File
-  ): (Pattern.Description, Option[String]) =
-    (description(patternIdParts, rootDir),
-     this.parseExtendedDescription("PHPCompatibility\\Sniffs", "PHPCompatibility", patternIdParts, rootDir)
+  ): (Pattern.Description, Option[String]) = {
+    val patternDescription = description(patternIdParts, rootDir)
+    (patternDescription,
+     withManualExplanation(this.parseExtendedDescription("PHPCompatibility\\Sniffs", patternIdParts, rootDir),
+                           patternDescription,
+                           patternIdParts
+     )
     )
+  }
 
   private[this] def description(patternIdParts: PatternIdParts, rootDir: File): Pattern.Description = {
     val caseRegexPattern = """((?<=\p{Ll})\p{Lu}|\p{Lu}(?=\p{Ll}))""".r
@@ -42,7 +47,7 @@ class PHPCompatibilityDocsParser extends DocsParser {
     // println(s"patternName: $patternName, sniffName: $sniffName")
 
     val title = Pattern.Title(s"PHP Compatibility related issue ($sniffName): $patternName")
-    val extended = this.parseDescription("PHPCompatibility\\Sniffs", "PHPCompatibility", patternIdParts, rootDir)
+    val extended = this.parseDescription("PHPCompatibility\\Sniffs", patternIdParts, rootDir)
 
     // println(s"title: $title, extended: $extended")
 
