@@ -25,8 +25,12 @@ class CakePHPDocsParser extends DocsParser {
                                    patternIdParts: PatternIdParts,
                                    patternFile: File
   ): (Pattern.Description, Option[String]) = {
-    (description(patternIdParts, rootDir),
-     this.parseExtendedDescription("CakePHP\\Sniffs", patternIdParts, rootDir).orElse(manualExplanation(patternIdParts))
+    val patternDescription = description(patternIdParts, rootDir)
+    (patternDescription,
+     withManualExplanation(this.parseExtendedDescription("CakePHP\\Sniffs", patternIdParts, rootDir),
+                           patternDescription,
+                           patternIdParts
+     )
     )
   }
 

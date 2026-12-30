@@ -25,8 +25,12 @@ class SymfonyDocsParser extends DocsParser {
                                    patternIdParts: PatternIdParts,
                                    patternFile: File
   ): (Pattern.Description, Option[String]) = {
-    (description(patternIdParts, rootDir),
-     this.parseExtendedDescription("Symfony\\Sniffs", patternIdParts, rootDir)
+    val patternDescription = description(patternIdParts, rootDir)
+    (patternDescription,
+     withManualExplanation(this.parseExtendedDescription("Symfony\\Sniffs", patternIdParts, rootDir),
+                           patternDescription,
+                           patternIdParts
+     )
     )
   }
 

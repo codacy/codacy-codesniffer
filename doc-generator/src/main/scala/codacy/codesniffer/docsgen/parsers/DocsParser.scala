@@ -180,13 +180,14 @@ trait DocsParser {
     description.stripPrefix(s"$classFullNamespace.")
   }
 
+  private[this] def loadStructure(rootDir: File): Elem =
+    XML.loadString((rootDir / "docs" / "structure.xml").contentAsString)
+
   protected def parseExtendedDescription(namespace: String,
                                          patternIdParts: PatternIdParts,
                                          rootDir: File
   ): Option[String] = {
-    val docsFile = rootDir / "docs" / "structure.xml"
-
-    val structureXML = XML.loadString(docsFile.contentAsString)
+    val structureXML = loadStructure(rootDir)
 
     for {
       docBlock <- this.sniffDocumentationInfo(structureXML, namespace, patternIdParts)
@@ -201,9 +202,7 @@ trait DocsParser {
                                  patternIdParts: PatternIdParts,
                                  rootDir: File
   ): Option[DescriptionText] = {
-    val docsFile = rootDir / "docs" / "structure.xml"
-
-    val structureXML = XML.loadString(docsFile.contentAsString)
+    val structureXML = loadStructure(rootDir)
 
     for {
       docBlock <- this.sniffDocumentationInfo(structureXML, namespace, patternIdParts)
@@ -212,6 +211,12 @@ trait DocsParser {
       if description.nonEmpty
     } yield DescriptionText(description)
   }
+
+  // A hand-written explanation is used only when upstream gives neither docs nor a short description
+  protected def withManualExplanation(docs: Option[String],
+                                      description: Pattern.Description,
+                                      patternIdParts: PatternIdParts
+  ): Option[String] = docs.orElse(if (description.description.isEmpty) manualExplanation(patternIdParts) else None)
 
   // Hand-written explanations for sniffs that upstream never documented
   protected def manualExplanation(patternIdParts: PatternIdParts): Option[String] = {

@@ -25,8 +25,12 @@ class DrupalCoderDocsParser extends DocsParser {
                                    patternIdParts: PatternIdParts,
                                    patternFile: File
   ): (Pattern.Description, Option[String]) = {
-    (description(patternIdParts, rootDir),
-     this.parseExtendedDescription("Drupal\\Sniffs", patternIdParts, rootDir)
+    val patternDescription = description(patternIdParts, rootDir)
+    (patternDescription,
+     withManualExplanation(this.parseExtendedDescription("Drupal\\Sniffs", patternIdParts, rootDir),
+                           patternDescription,
+                           patternIdParts
+     )
     )
   }
 

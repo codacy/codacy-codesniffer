@@ -28,10 +28,15 @@ class PHPCompatibilityDocsParser extends DocsParser {
   override def descriptionWithDocs(rootDir: File,
                                    patternIdParts: PatternIdParts,
                                    patternFile: File
-  ): (Pattern.Description, Option[String]) =
-    (description(patternIdParts, rootDir),
-     this.parseExtendedDescription("PHPCompatibility\\Sniffs", patternIdParts, rootDir)
+  ): (Pattern.Description, Option[String]) = {
+    val patternDescription = description(patternIdParts, rootDir)
+    (patternDescription,
+     withManualExplanation(this.parseExtendedDescription("PHPCompatibility\\Sniffs", patternIdParts, rootDir),
+                           patternDescription,
+                           patternIdParts
+     )
     )
+  }
 
   private[this] def description(patternIdParts: PatternIdParts, rootDir: File): Pattern.Description = {
     val caseRegexPattern = """((?<=\p{Ll})\p{Lu}|\p{Lu}(?=\p{Ll}))""".r
